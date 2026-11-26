@@ -6,6 +6,7 @@
   pkg-config,
   openssl,
   cacert,
+  sqlite,
   wild ? null,
   clang,
   nix-update-script,
@@ -17,7 +18,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ncro";
-  version = "2.2.2";
+  version = "2.4.0";
 
   __structuredAttrs = true;
 
@@ -25,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "manic-systems";
     repo = "ncro";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-attdCg/FjUooYxVidEDR5wVeQ8aAPAj4b6HQVL17Tng=";
+    hash = "sha256-xuMwlDKryFsd+wYA1sQSJZWoU4f+c3/tqs2rb8sSfXg=";
   };
 
-  cargoHash = "sha256-woqDFlQ8r/8KMVLW6K8ucrMPBNZklqmiaaAevQnzbPk=";
+  cargoHash = "sha256-twPCq6VEAWezccoP4c/UqIgIgseXwQa60zxHsZE4fbU=";
 
   useNextest = true;
 
@@ -43,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     openssl
+    sqlite
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
